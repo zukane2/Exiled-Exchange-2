@@ -1,10 +1,7 @@
 import { execFile } from "node:child_process";
 import type { Logger } from "../RemoteLogger";
 
-const GAME_PROCESS_NAMES = new Set([
-  "pathofexilesteam.exe",
-  "pathofexile.exe",
-]);
+const GAME_PROCESS_NAMES = new Set(["pathofexilesteam.exe", "pathofexile.exe"]);
 const CHECK_INTERVAL_MS = 5_000;
 const EXIT_GRACE_PERIOD_MS = 60_000;
 
@@ -35,7 +32,9 @@ export class GameProcessWatcher {
       "info [GameProcessWatcher] monitoring PathOfExileSteam.exe and PathOfExile.exe",
     );
     this.check();
-    this.timer = setInterval(() => this.check(), CHECK_INTERVAL_MS);
+    this.timer = setInterval(() => {
+      this.check();
+    }, CHECK_INTERVAL_MS);
   }
 
   stop() {
@@ -80,7 +79,9 @@ export class GameProcessWatcher {
 
         if (gameIsRunning) {
           if (!this.hasDetectedGame) {
-            this.logger.write("info [GameProcessWatcher] Path of Exile 2 detected");
+            this.logger.write(
+              "info [GameProcessWatcher] Path of Exile 2 detected",
+            );
           }
           this.hasDetectedGame = true;
           this.missingSince = null;

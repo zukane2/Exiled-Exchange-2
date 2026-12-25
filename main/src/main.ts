@@ -73,7 +73,9 @@ let tray: AppTray;
     const _httpProxy = new HttpProxy(server, logger);
     const fileWriter = new FileWriter(eventPipe, logger);
     const gameLogWatcher = new GameLogWatcher(eventPipe, logger, fileWriter);
-    const gameProcessWatcher = new GameProcessWatcher(logger, () => app.quit());
+    const gameProcessWatcher = new GameProcessWatcher(logger, () => {
+      app.quit();
+    });
     gameProcessWatcher.start();
 
     if (process.env.VITE_DEV_SERVER_URL) {
