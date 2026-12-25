@@ -13,7 +13,6 @@ import { AppUpdater } from "./AppUpdater";
 import { AppTray } from "./AppTray";
 import { OverlayVisibility } from "./windowing/OverlayVisibility";
 import { GameLogWatcher } from "./host-files/GameLogWatcher";
-import { GameProcessWatcher } from "./host-files/GameProcessWatcher";
 import { HttpProxy } from "./proxy";
 import { installExtension, VUEJS_DEVTOOLS } from "electron-devtools-installer";
 import { FileWriter } from "./host-files/FileWriter";
@@ -73,10 +72,6 @@ let tray: AppTray;
     const _httpProxy = new HttpProxy(server, logger);
     const fileWriter = new FileWriter(eventPipe, logger);
     const gameLogWatcher = new GameLogWatcher(eventPipe, logger, fileWriter);
-    const gameProcessWatcher = new GameProcessWatcher(logger, () => {
-      app.quit();
-    });
-    gameProcessWatcher.start();
 
     if (process.env.VITE_DEV_SERVER_URL) {
       try {

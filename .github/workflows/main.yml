@@ -5,6 +5,7 @@ on:
     branches:
       - 'master'
       - 'feature/auto-search-all-items'
+      - 'feature/auto-search-no-process-monitor'
     tags-ignore:
       - '**'
     paths-ignore:
@@ -59,7 +60,7 @@ jobs:
       if: ${{ startsWith(matrix.os, 'windows') }}
       uses: actions/upload-artifact@v7
       with:
-        name: exiled-exchange-2-windows-build
+        name: ${{ github.ref_name == 'feature/auto-search-no-process-monitor' && 'exiled-exchange-2-windows-build-no-process-monitor' || 'exiled-exchange-2-windows-build' }}
         path: |
           ./main/dist/*.exe
           ./main/dist/*.blockmap
