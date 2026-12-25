@@ -1,5 +1,7 @@
 publish:
-  - "github"
+  - provider: "github"
+    owner: "zukane2"
+    repo: "Exiled-Exchange-2"
 productName: "Exiled Exchange 2"
 npmRebuild: false
 toolsets:
