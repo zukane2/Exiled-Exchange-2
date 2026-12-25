@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'master'
+      - 'feature/auto-search-all-items'
     tags-ignore:
       - '**'
     paths-ignore:
